@@ -3,6 +3,12 @@
 `/portfolio-build` Step 2 산출물. 레포·기존 포폴에서 추출한 근거만 정리한다.  
 디자인 무드: **clean-white-azure** (순백 · 애저 `#3E86D9` · 에디토리얼)
 
+## 산출물
+
+- 본체: `public/deck.html` — `/portfolio-build` 레퍼런스(clean-white-azure) 레이아웃·톤을 따른 슬라이드 덱
+- 홈(`/`)은 `deck.html`로 리다이렉트
+- 근거 없는 Impact/Benchmark 수치 슬라이드는 제외. 의사결정·역할·스택만 기재
+
 ## 소스
 
 | 구분 | 프로젝트 | 레포 | MD |

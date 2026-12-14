@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>이상렬 · Developer Portfolio</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --accent: #3E86D9;
+      --ink: #101215;
+      --guide-display: none;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; margin: 0; overflow: hidden;
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+      background: #111318;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    body { display: flex; height: 100vh; }
+    .rail {
+      width: 200px; flex: none; height: 100vh; overflow-y: auto;
+      background: #111318; border-right: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .rail-title { color: #8A8F96; font: 700 11px/1.3 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; padding: 2px 4px 4px; }
+    .thumb {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; cursor: pointer;
+      border: 2px solid transparent; background: #1a1d22; padding: 0;
+    }
+    .thumb.active { border-color: var(--accent); }
+    .thumb .mini { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .thumb .mini .slide { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1 !important; visibility: visible !important; }
+    .thumb .mini .azure { transform: scale(calc(176 / 1920)); transform-origin: top left; width: 1920px; height: 1080px; }
+    .thumb .cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; gap: 5px; padding: 12px 7px 4px; font: 700 9px/1.2 system-ui, sans-serif; color: #fff; background: linear-gradient(transparent, rgba(6,10,20,0.86)); }
+    .rail-btn { margin-top: auto; flex: none; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #b7c4da; font: 700 11px system-ui, sans-serif; border-radius: 8px; padding: 9px 10px; cursor: pointer; }
+    .viewport { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0b0d10; }
+    .stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center center; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,0.5); background: #fff; }
+    .slide {
+      position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .slide.active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; }
+    .azure {
+      width: 1920px; height: 1080px;
+      transform: scale(calc(1280 / 1920));
+      transform-origin: top left;
+      font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <aside class="rail" id="rail">
+    <div class="rail-title">Slides</div>
+    <button class="rail-btn" id="guideToggle" type="button" style="display:none">가이드 숨기기</button>
+  </aside>
+  <main class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <section class="slide" data-label="표지" data-screen-label="01" style="background:radial-gradient(900px 640px at 78% 18%, rgba(102,169,234,0.55), rgba(102,169,234,0) 62%), radial-gradient(680px 520px at 92% 46%, rgba(240,205,130,0.42), rgba(240,205,130,0) 62%), radial-gradient(560px 460px at 66% 8%, rgba(196,176,240,0.34), rgba(196,176,240,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:74px 104px 66px;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-bottom:24px;border-bottom:1px solid #E7E9EC;">
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <span style="font-size:24px;font-weight:500;color:#101215;">Name</span>
+      <span style="font-size:24px;font-weight:300;color:#8A8F96;">이상렬 / Sangryeol Lee</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <span style="font-size:24px;font-weight:500;color:#101215;">E-mail</span>
+      <span style="font-size:24px;font-weight:300;color:#8A8F96;">tkdfuf7600@gmail.com</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <span style="font-size:24px;font-weight:500;color:#101215;">GitHub</span>
+      <span style="font-size:24px;font-weight:300;color:#8A8F96;">github.com/Lee-SangRyeol</span>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:30px;">
+    <span style="font-size:28px;font-weight:400;letter-spacing:0.18em;color:#101215;">2026. 12 —</span>
+    <div style="display:flex;flex-direction:column;">
+      <h1 style="margin:0;font-size:110px;line-height:1.16;font-weight:200;color:#101215;letter-spacing:-0.04em;">이상렬</h1>
+      <h1 style="margin:0;font-size:92px;line-height:1.16;font-weight:300;color:#101215;letter-spacing:-0.04em;">Developer Portfolio</h1>
+    </div>
+    <p style="margin:0;font-size:32px;line-height:1.7;font-weight:300;color:#4E535B;max-width:920px;text-wrap:pretty;">웹 개발자 이상렬입니다. 개인보다 단체가 가진 힘을 믿고, 좋은 관계가 좋은 결과를 가져온다고 믿는 함께 일하고 싶은 개발자입니다.</p>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">Web · Full-stack Developer</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">01</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="목차" data-screen-label="02" style="background:radial-gradient(760px 560px at 8% 92%, rgba(102,169,234,0.34), rgba(102,169,234,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:46px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">CONTENTS</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">이상렬 · Developer Portfolio</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:0.62fr 1.38fr;gap:70px;">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <h2 style="margin:0;font-size:84px;line-height:1.2;font-weight:200;color:#101215;letter-spacing:-0.035em;">목차</h2>
+      <p style="margin:0;font-size:28px;line-height:1.7;font-weight:300;color:#8A8F96;text-wrap:pretty;">경력과 프로젝트, 역할과 기술 스택을 순서대로 소개합니다.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;"><div style="display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:24px;padding:28px 0;border-top:1px solid #E7E9EC;">
+    <span style="font-size:34px;font-weight:200;color:var(--accent,#3E86D9);">01</span>
+    <span style="font-size:40px;font-weight:400;color:#101215;">경력 및 성장 과정</span>
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Career</span>
+  </div><div style="display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:24px;padding:28px 0;border-top:1px solid #E7E9EC;">
+    <span style="font-size:34px;font-weight:200;color:var(--accent,#3E86D9);">02</span>
+    <span style="font-size:40px;font-weight:400;color:#101215;">주요 프로젝트</span>
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Projects</span>
+  </div><div style="display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:24px;padding:28px 0;border-top:1px solid #E7E9EC;">
+    <span style="font-size:34px;font-weight:200;color:var(--accent,#3E86D9);">03</span>
+    <span style="font-size:40px;font-weight:400;color:#101215;">프로젝트 상세</span>
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Details</span>
+  </div><div style="display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:24px;padding:28px 0;border-top:1px solid #E7E9EC;">
+    <span style="font-size:34px;font-weight:200;color:var(--accent,#3E86D9);">04</span>
+    <span style="font-size:40px;font-weight:400;color:#101215;">About · Skills</span>
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">About</span>
+  </div><div style="display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:24px;padding:28px 0;border-top:1px solid #E7E9EC;">
+    <span style="font-size:34px;font-weight:200;color:var(--accent,#3E86D9);">05</span>
+    <span style="font-size:40px;font-weight:400;color:#101215;">의사결정 · 트러블슈팅</span>
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Decisions</span>
+  </div><div style="display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:24px;padding:28px 0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC">
+    <span style="font-size:34px;font-weight:200;color:var(--accent,#3E86D9);">06</span>
+    <span style="font-size:40px;font-weight:400;color:#101215;">교육 · 자격</span>
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Credentials</span>
+  </div></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Contents</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">02</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="경력 타임라인" data-screen-label="03" style="background:radial-gradient(720px 520px at 96% 10%, rgba(240,205,130,0.34), rgba(240,205,130,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:40px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">CAREER</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">2022.05 — 2025.05</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <h2 style="margin:0;font-size:76px;line-height:1.22;font-weight:200;color:#101215;letter-spacing:-0.035em;">경력 타임라인</h2>
+    <span style="font-size:28px;font-weight:300;color:#8A8F96;">Career Timeline</span>
+  </div>
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;">
+    <div style="flex:1;display:grid;grid-template-columns:300px 1fr 320px;gap:46px;align-items:center;padding:30px 0;border-top:1px solid #E7E9EC;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <span style="font-size:30px;font-weight:400;color:var(--accent,#3E86D9);">2022.05 — 2023.07</span>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">1년 3개월</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <span style="font-size:36px;font-weight:400;color:#101215;">(주) 에이락 · 개발팀 선임</span>
+      <p style="margin:0;font-size:28px;line-height:1.6;font-weight:300;color:#4E535B;text-wrap:pretty;">에이락 월렛·마이메타갤러리 백오피스 1인 개발·유지보수. GraphQL/REST API·DB 마이그레이션 및 제휴·CS 커뮤니케이션.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;text-align:right;">
+      <span style="font-size:40px;font-weight:200;color:#101215;letter-spacing:-0.03em;">백오피스</span>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">1인 담당</span>
+    </div>
+  </div>
+    <div style="flex:1;display:grid;grid-template-columns:300px 1fr 320px;gap:46px;align-items:center;padding:30px 0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <span style="font-size:30px;font-weight:400;color:var(--accent,#3E86D9);">2025.02 — 2025.05</span>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">4개월</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <span style="font-size:36px;font-weight:400;color:#101215;">(주) 가이드미 · 개발팀 사원</span>
+      <p style="margin:0;font-size:28px;line-height:1.6;font-weight:300;color:#4E535B;text-wrap:pretty;">백오피스 대시보드·조회·푸시·게시판과 관련 API·메시지큐·DB 설계를 담당.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;text-align:right;">
+      <span style="font-size:40px;font-weight:200;color:#101215;letter-spacing:-0.03em;">백오피스</span>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">풀스택 기여</span>
+    </div>
+  </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Career</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">03</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="프로젝트 개요" data-screen-label="04" style="background:radial-gradient(760px 540px at 6% 4%, rgba(102,169,234,0.3), rgba(102,169,234,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:40px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">PROJECTS</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">03 Selected Projects</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <h2 style="margin:0;font-size:76px;line-height:1.22;font-weight:200;color:#101215;letter-spacing:-0.035em;">주요 프로젝트</h2>
+    <span style="font-size:28px;font-weight:300;color:#8A8F96;">Selected Projects</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+    <div style="padding:0 46px 0 0;border-right:1px solid #E7E9EC;display:flex;flex-direction:column;gap:24px;">
+      <div style="height:240px;background:#101215;display:flex;align-items:center;justify-content:center;"><span style="font-size:28px;font-weight:300;color:#7E838C;">라방톡톡</span></div>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Company · 케이바이오메디</span>
+      <span style="font-size:36px;font-weight:400;color:#101215;letter-spacing:-0.02em;">라방톡톡</span>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#4E535B;text-wrap:pretty;">멀티 라이브커머스 방송·셀러를 모아 구독·알림·커뮤니티를 제공하는 앱.</p>
+      <div style="margin-top:auto;"><span style="font-size:22px;font-weight:300;color:#8A8F96;">Expo · Fastify · Prisma · Next.js</span></div>
+    </div>
+    <div style="padding:0 46px;border-right:1px solid #E7E9EC;display:flex;flex-direction:column;gap:24px;">
+      <div style="height:240px;background:#101215;display:flex;align-items:center;justify-content:center;"><span style="font-size:28px;font-weight:300;color:#7E838C;">MUONGA</span></div>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Company · Wishprice</span>
+      <span style="font-size:36px;font-weight:400;color:#101215;letter-spacing:-0.02em;">MUONGA Partners</span>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#4E535B;text-wrap:pretty;">Cafe24 기반 어필리에이트 콘솔. 링크·유입·수수료·정산을 한곳에서 관리.</p>
+      <div style="margin-top:auto;"><span style="font-size:22px;font-weight:300;color:#8A8F96;">Next.js · NestJS · Prisma · Cafe24</span></div>
+    </div>
+    <div style="padding:0 0 0 46px;display:flex;flex-direction:column;gap:24px;">
+      <div style="height:240px;border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/portfolio1.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Personal · Solo</span>
+      <span style="font-size:36px;font-weight:400;color:#101215;letter-spacing:-0.02em;">엠비모 (MBMO)</span>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#4E535B;text-wrap:pretty;">매일 MBTI 밸런스게임에 투표하고 유형별 결과·댓글을 나누는 데일리 앱.</p>
+      <div style="margin-top:auto;"><span style="font-size:22px;font-weight:300;color:#8A8F96;">Expo · Express · PostgreSQL · Vite</span></div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Projects</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">04</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="라방톡톡" data-screen-label="05" style="background:radial-gradient(700px 520px at 98% 92%, rgba(196,176,240,0.3), rgba(196,176,240,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:36px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">PROJECT DETAIL</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">라방톡톡</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1.06fr 0.94fr;gap:56px;">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="flex:1;border:1px solid #E7E9EC;display:flex;align-items:center;justify-content:center;"><span style="font-size:26px;font-weight:300;color:#A9AEB6;">라방톡톡</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:150px;"><div style="border:1px solid #E7E9EC;background:#fafbfc;"></div><div style="border:1px solid #E7E9EC;background:#fafbfc;"></div><div style="border:1px solid #E7E9EC;background:#fafbfc;"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <h2 style="margin:0;font-size:56px;line-height:1.2;font-weight:200;color:#101215;letter-spacing:-0.035em;">라방톡톡</h2>
+        <span style="font-size:26px;font-weight:300;color:#8A8F96;">LabangTalkTalk Live Commerce</span>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">기간 / 유형</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">Company · 케이바이오메디</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">역할</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">앱 · API/컬렉터 · Admin 전 구간 참여</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">스택</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">Expo, Fastify, Prisma, PostgreSQL, Next.js, RabbitMQ</span>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+        <span style="font-size:24px;font-weight:400;letter-spacing:0.12em;color:var(--accent,#3E86D9);">MY CONTRIBUTION</span>
+        <div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">01</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">클릭메이트·그립·모루·유튜브·틱톡 플랫폼 컬렉터와 Fastify API·워커로 방송 일정을 집약.</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">02</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">구독·푸시·공식투표·하트 랭킹·커뮤니티(팬톡·구매인증) 앱 기능을 Expo로 구현.</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">03</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">Next Admin에서 셀러·방송·수집·UGC 신고·배너·감사 로그 운영 화면을 구성.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Project Detail</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">05</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="MUONGA Partn" data-screen-label="06" style="background:radial-gradient(700px 520px at 98% 92%, rgba(196,176,240,0.3), rgba(196,176,240,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:36px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">PROJECT DETAIL</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">MUONGA Partners</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1.06fr 0.94fr;gap:56px;">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="flex:1;border:1px solid #E7E9EC;display:flex;align-items:center;justify-content:center;"><span style="font-size:26px;font-weight:300;color:#A9AEB6;">MUONGA Partners</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:150px;"><div style="border:1px solid #E7E9EC;background:#fafbfc;"></div><div style="border:1px solid #E7E9EC;background:#fafbfc;"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <h2 style="margin:0;font-size:56px;line-height:1.2;font-weight:200;color:#101215;letter-spacing:-0.035em;">MUONGA Partners</h2>
+        <span style="font-size:26px;font-weight:300;color:#8A8F96;">Affiliate Partner Console</span>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">기간 / 유형</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">Company · Wishprice 계열</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">역할</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">FE 콘솔 + BE API 기여</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">스택</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">Next.js, NestJS, Prisma, PostgreSQL, Cafe24</span>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+        <span style="font-size:24px;font-weight:400;letter-spacing:0.12em;color:var(--accent,#3E86D9);">MY CONTRIBUTION</span>
+        <div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">01</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">파트너 대시보드·추적 링크·QR·리포트·정산·문의 콘솔을 Next.js로 구성.</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">02</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">NestJS API로 승인 워크플로, last-click 어트리뷰션, CommissionLedger·월별 정산을 연결.</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">03</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">Cafe24 OAuth·웹훅·트래커 연동으로 주문 어트리뷰션과 동기화를 구현.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Project Detail</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">06</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="에이락 월렛 백오피스" data-screen-label="07" style="background:radial-gradient(700px 520px at 98% 92%, rgba(196,176,240,0.3), rgba(196,176,240,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:36px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">PROJECT DETAIL</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">에이락 월렛 BO</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1.06fr 0.94fr;gap:56px;">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="flex:1;border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/afunMain.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:150px;"><div style="border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/afun1.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div><div style="border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/afun2.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div><div style="border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/afun3.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <h2 style="margin:0;font-size:56px;line-height:1.2;font-weight:200;color:#101215;letter-spacing:-0.035em;">에이락 월렛 백오피스</h2>
+        <span style="font-size:26px;font-weight:300;color:#8A8F96;">ALock Wallet Back Office</span>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">기간 / 유형</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">2022.05 — 2023.07 · Company</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">역할</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">백오피스 1인 / BE 유지보수 참여</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">스택</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">React, Node.js, GraphQL, REST</span>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+        <span style="font-size:24px;font-weight:400;letter-spacing:0.12em;color:var(--accent,#3E86D9);">MY CONTRIBUTION</span>
+        <div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">01</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">정보 조회 중심에서 다기능 백오피스로 리뉴얼. Master/Manager/Staff 등 권한 분리.</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">02</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">대시보드·회원·리워드 지급·에이락몰 상품·고객문의 기능을 개발·유지보수.</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">03</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">내부 GraphQL·외부 REST·DB 마이그레이션과 제휴·CS 커뮤니케이션을 병행.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Project Detail</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">07</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="엠비모 (MBMO)" data-screen-label="08" style="background:radial-gradient(700px 520px at 98% 92%, rgba(196,176,240,0.3), rgba(196,176,240,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:36px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">PROJECT DETAIL</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">엠비모</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1.06fr 0.94fr;gap:56px;">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="flex:1;border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/portfolio1.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:150px;"><div style="border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/portfolio2.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div><div style="border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/portfolio3.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div><div style="border:1px solid #E7E9EC;overflow:hidden;background:#f7f8fa;"><img src="/images/pngs/portfolio4.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <h2 style="margin:0;font-size:56px;line-height:1.2;font-weight:200;color:#101215;letter-spacing:-0.035em;">엠비모 (MBMO)</h2>
+        <span style="font-size:26px;font-weight:300;color:#8A8F96;">MBTI Balance Game Daily App</span>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">기간 / 유형</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">Personal · Solo · mbmo.kr</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">역할</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">기획·앱·웹·백엔드·어드민·배포</span>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;">
+          <span style="font-size:26px;font-weight:300;color:#A9AEB6;">스택</span>
+          <span style="font-size:26px;font-weight:400;color:#101215;">Expo 57, Express 5, PostgreSQL, Vite</span>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+        <span style="font-size:24px;font-weight:400;letter-spacing:0.12em;color:var(--accent,#3E86D9);">MY CONTRIBUTION</span>
+        <div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">01</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">매일 00:00 KST 질문 투표 → MBTI별 집계·댓글·결과 카드 흐름을 설계·구현.</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">02</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">Expo 앱·Vite 웹·Express/Postgres API·어드민을 단일 레포에서 배포(Vultr·Actions).</p>
+    </div><div style="display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;">
+      <span style="font-size:26px;font-weight:300;color:#A9AEB6;padding-top:6px;">03</span>
+      <p style="margin:0;font-size:28px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;">세션 인증, 질문·투표·댓글·신고 API와 예약 질문 파이프라인을 운영.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Project Detail</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">08</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="About · Skills" data-screen-label="09" style="background:radial-gradient(980px 700px at 84% 16%, rgba(102,169,234,0.44), rgba(102,169,234,0) 62%), radial-gradient(640px 480px at 96% 56%, rgba(240,205,130,0.36), rgba(240,205,130,0) 62%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:36px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">ABOUT</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">Web Developer · 이상렬</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <h2 style="margin:0;font-size:76px;line-height:1.22;font-weight:200;color:#101215;letter-spacing:-0.035em;">About Me</h2>
+    <span style="font-size:28px;font-weight:300;color:#8A8F96;">Interview &amp; Skills</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;">
+    <div style="display:flex;flex-direction:column;gap:28px;">
+      <div style="display:flex;flex-direction:column;gap:12px;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+        <span style="font-size:24px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">INTERVIEW</span>
+        <p style="margin:0;font-size:28px;line-height:1.65;font-weight:400;color:#101215;">Q. 본인을 웹 개발자라고 소개하는 이유는?</p>
+        <p style="margin:0;font-size:26px;line-height:1.7;font-weight:300;color:#4E535B;text-wrap:pretty;">중요한 건 직무라고 생각합니다. 백엔드로 시작했지만 풀스택·어드민 개발을 맡으며 프론트/백에 얽매이지 않고, 하나의 웹 서비스를 책임지는 개발자로 성장했습니다.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <p style="margin:0;font-size:28px;line-height:1.65;font-weight:400;color:#101215;">Q. 일을 하며 중요하다고 생각하는 것은?</p>
+        <p style="margin:0;font-size:26px;line-height:1.7;font-weight:300;color:#4E535B;text-wrap:pretty;">시간과 책임감, 존중을 기반으로 한 오너십입니다. 기한 안에 맡은 일을 소화하고, 서로 존중하는 태도로 협업합니다.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;">
+      <div style="padding:28px 28px 28px 0;border-right:1px solid #E7E9EC;display:flex;flex-direction:column;gap:14px;">
+        <span style="font-size:22px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">FRONTEND</span>
+        <span style="font-size:28px;font-weight:300;color:#101215;line-height:1.6;">React<br/>Next.js<br/>Expo / RN</span>
+      </div>
+      <div style="padding:28px 0 28px 28px;display:flex;flex-direction:column;gap:14px;">
+        <span style="font-size:22px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">BACKEND</span>
+        <span style="font-size:28px;font-weight:300;color:#101215;line-height:1.6;">Node.js<br/>Express / Fastify<br/>NestJS · Prisma</span>
+      </div>
+      <div style="padding:28px 28px 28px 0;border-right:1px solid #E7E9EC;border-top:1px solid #E7E9EC;display:flex;flex-direction:column;gap:14px;">
+        <span style="font-size:22px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">DATA</span>
+        <span style="font-size:28px;font-weight:300;color:#101215;line-height:1.6;">PostgreSQL<br/>GraphQL / REST</span>
+      </div>
+      <div style="padding:28px 0 28px 28px;border-top:1px solid #E7E9EC;display:flex;flex-direction:column;gap:14px;">
+        <span style="font-size:22px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">OPS</span>
+        <span style="font-size:28px;font-weight:300;color:#101215;line-height:1.6;">Vercel<br/>Vultr · nginx<br/>GitHub Actions</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">About</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">09</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="트러블슈팅" data-screen-label="10" style="background:radial-gradient(760px 540px at 96% 6%, rgba(196,176,240,0.32), rgba(196,176,240,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:38px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">TROUBLESHOOTING</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">의사결정 기록</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <h2 style="margin:0;font-size:68px;line-height:1.22;font-weight:200;color:#101215;letter-spacing:-0.035em;">트러블슈팅 · 의사결정</h2>
+    <span style="font-size:28px;font-weight:300;color:#8A8F96;">Problem to Solution</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid #101215;flex:1;">
+    <div style="padding:28px 40px 28px 0;border-right:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;display:flex;flex-direction:column;gap:14px;">
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">라방톡톡 · 멀티 플랫폼 일정</span>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">문제</b> 클릭메이트·그립·모루·유튜브·틱톡에 흩어진 라이브 일정을 한곳에서 놓치지 않고 팔로해야 함.</p>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">선택</b> 플랫폼별 collector + Fastify API/워커 + Expo 구독·푸시. Admin으로 수집·셀러를 운영.</p>
+    </div>
+    <div style="padding:28px 0 28px 40px;border-bottom:1px solid #E7E9EC;display:flex;flex-direction:column;gap:14px;">
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">MUONGA · 어트리뷰션</span>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">문제</b> 파트너 링크 유입과 Cafe24 주문을 연결해 수수료·정산을 정확히 집계해야 함.</p>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">선택</b> last-click 어트리뷰션 + CommissionLedger + Cafe24 OAuth/웹훅으로 원장을 단일화.</p>
+    </div>
+    <div style="padding:28px 40px 28px 0;border-right:1px solid #E7E9EC;display:flex;flex-direction:column;gap:14px;">
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">에이락 · 백오피스 권한</span>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">문제</b> 단순 조회 도구를 넘어 리워드·상품·문의까지 다루며 역할별 접근 통제가 필요.</p>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">선택</b> Master/Manager/Staff/Service/Customer 권한 모델로 기능을 분리해 운영.</p>
+    </div>
+    <div style="padding:28px 0 28px 40px;display:flex;flex-direction:column;gap:14px;">
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.1em;color:var(--accent,#3E86D9);">MBMO · 솔로 풀스택</span>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">문제</b> 앱·웹·API·어드민·배포를 혼자 운영하면서도 데일리 질문 사이클을 안정적으로 돌려야 함.</p>
+      <p style="margin:0;font-size:26px;line-height:1.65;font-weight:300;color:#33373E;text-wrap:pretty;"><b style="font-weight:500;">선택</b> Express/Postgres 단일 API + Expo/Vite 클라이언트 + Actions→Vultr 배포로 범위를 고정.</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Troubleshooting</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">10</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="교육 · 자격" data-screen-label="11" style="background:radial-gradient(700px 500px at 6% 8%, rgba(240,205,130,0.3), rgba(240,205,130,0) 64%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:66px 104px 60px;height:100%;display:flex;flex-direction:column;gap:38px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">CREDENTIALS</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">2016 — 2024</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <h2 style="margin:0;font-size:76px;line-height:1.22;font-weight:200;color:#101215;letter-spacing:-0.035em;">교육 · 자격</h2>
+    <span style="font-size:28px;font-weight:300;color:#8A8F96;">Education</span>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #101215;">
+    <div style="padding:34px 46px 0 0;border-right:1px solid #E7E9EC;display:flex;flex-direction:column;gap:18px;">
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.12em;color:var(--accent,#3E86D9);">COLLEGE</span>
+      <span style="font-size:34px;font-weight:400;color:#101215;">인하공업전문대학교</span>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">컴퓨터시스템과 · 2016.03 — 2018.02</span>
+      <p style="margin:0;font-size:26px;line-height:1.6;font-weight:300;color:#4E535B;">Computer Science · Embedded 프로젝트. 3학년 1학기 중퇴.</p>
+    </div>
+    <div style="padding:34px 46px 0;border-right:1px solid #E7E9EC;display:flex;flex-direction:column;gap:18px;">
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.12em;color:var(--accent,#3E86D9);">DEGREE</span>
+      <span style="font-size:34px;font-weight:400;color:#101215;">학점은행제</span>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">컴퓨터공학 학사 · 2019.03 — 2024.11</span>
+      <p style="margin:0;font-size:26px;line-height:1.6;font-weight:300;color:#4E535B;">평생교육원을 통한 학점 이수 후 학사 학위 취득.</p>
+    </div>
+    <div style="padding:34px 0 0 46px;display:flex;flex-direction:column;gap:18px;">
+      <span style="font-size:24px;font-weight:400;letter-spacing:0.12em;color:var(--accent,#3E86D9);">BOOTCAMP</span>
+      <span style="font-size:34px;font-weight:400;color:#101215;">코드스테이츠</span>
+      <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Full Immersive 28기 · 2021.03 — 2021.07</span>
+      <p style="margin:0;font-size:26px;line-height:1.6;font-weight:300;color:#4E535B;">20주 풀스택. 페어 프로그래밍·솔로 1회·협업 2회.</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:24px;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Credentials</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">11</span>
+  </div>
+</div>
+</div>
+      </section>
+      <section class="slide" data-label="마무리" data-screen-label="12" style="background:radial-gradient(960px 680px at 82% 20%, rgba(102,169,234,0.5), rgba(102,169,234,0) 62%), radial-gradient(700px 520px at 94% 52%, rgba(240,205,130,0.4), rgba(240,205,130,0) 62%), #FFFFFF;">
+        <div class="azure">
+<div style="padding:74px 104px 66px;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:400;letter-spacing:0.16em;color:#101215;">THANK YOU</span>
+    <span style="font-size:24px;font-weight:300;color:#8A8F96;">이상렬 · Developer Portfolio 2026</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:80px;align-items:center;flex:1;">
+    <div style="display:flex;flex-direction:column;gap:44px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <h2 style="margin:0;font-size:112px;line-height:1.18;font-weight:200;color:#101215;letter-spacing:-0.045em;">감사합니다</h2>
+        <span style="font-size:32px;font-weight:300;letter-spacing:0.12em;color:#8A8F96;">Thank you for your time</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0;">
+        <div style="padding:24px 40px 24px 0;border-top:1px solid #E7E9EC;display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:24px;font-weight:300;color:#A9AEB6;">E-mail</span>
+          <span style="font-size:30px;font-weight:400;color:#101215;">tkdfuf7600@gmail.com</span>
+        </div>
+        <div style="padding:24px 0 24px 40px;border-top:1px solid #E7E9EC;border-left:1px solid #E7E9EC;display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:24px;font-weight:300;color:#A9AEB6;">GitHub</span>
+          <span style="font-size:30px;font-weight:400;color:#101215;">github.com/Lee-SangRyeol</span>
+        </div>
+        <div style="padding:24px 40px 24px 0;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Web</span>
+          <span style="font-size:30px;font-weight:400;color:#101215;">sangryeol.co.kr</span>
+        </div>
+        <div style="padding:24px 0 24px 40px;border-top:1px solid #E7E9EC;border-bottom:1px solid #E7E9EC;border-left:1px solid #E7E9EC;display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:24px;font-weight:300;color:#A9AEB6;">MBMO</span>
+          <span style="font-size:30px;font-weight:400;color:#101215;">mbmo.kr</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+      <div style="width:78%;aspect-ratio:1;border:1px solid #E7E9EC;overflow:hidden;background:#fff;">
+        <img src="/images/pngs/미모티콘.png" alt="profile" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <span style="font-size:24px;font-weight:300;color:#8A8F96;">이상렬 · Web Developer</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-top:22px;border-top:1px solid #E7E9EC;">
+    <span style="font-size:24px;font-weight:300;color:#A9AEB6;">Web · Full-stack Developer</span>
+    <span style="font-size:24px;font-weight:400;color:#101215;">12</span>
+  </div>
+</div>
+</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const stage = document.getElementById('stage');
+    const viewport = document.getElementById('viewport');
+    const rail = document.getElementById('rail');
+    const slides = Array.from(stage.querySelectorAll('.slide'));
+    const total = slides.length;
+    const pad2 = n => String(n).padStart(2, '0');
+    let current = 0, lastWheel = 0, touchX = null, touchY = null;
+    const thumbs = slides.map((s, i) => {
+      const t = document.createElement('button');
+      t.className = 'thumb'; t.type = 'button';
+      t.setAttribute('aria-label', pad2(i + 1) + ' ' + (s.dataset.label || ''));
+      const mini = document.createElement('div'); mini.className = 'mini';
+      mini.appendChild(s.cloneNode(true));
+      const cap = document.createElement('div'); cap.className = 'cap';
+      cap.innerHTML = '<span class="n">' + pad2(i + 1) + '</span><span class="l">' + (s.dataset.label || '') + '</span>';
+      t.append(mini, cap);
+      t.addEventListener('click', () => show(i));
+      rail.insertBefore(t, rail.querySelector('.rail-btn'));
+      return t;
+    });
+    function show(i) {
+      current = Math.max(0, Math.min(total - 1, i));
+      slides.forEach((s, n) => s.classList.toggle('active', n === current));
+      thumbs.forEach((t, n) => t.classList.toggle('active', n === current));
+      thumbs[current].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      history.replaceState(null, '', '#slide-' + (current + 1));
+    }
+    function fitStage() {
+      const r = viewport.getBoundingClientRect();
+      const scale = Math.min((r.width - 48) / 1280, (r.height - 48) / 720);
+      stage.style.transform = 'scale(' + Math.max(scale, 0.05) + ')';
+    }
+    window.addEventListener('resize', fitStage);
+    viewport.addEventListener('wheel', e => {
+      const now = Date.now();
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 18 || now - lastWheel < 450) return;
+      e.preventDefault(); lastWheel = now;
+      show(delta > 0 ? current + 1 : current - 1);
+    }, { passive: false });
+    viewport.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY; }, { passive: true });
+    viewport.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+      touchX = touchY = null;
+    }, { passive: true });
+    window.addEventListener('keydown', e => {
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(current + 1); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); show(current - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); show(0); }
+      else if (e.key === 'End') { e.preventDefault(); show(total - 1); }
+    });
+    window.addEventListener('hashchange', () => {
+      const m = location.hash.match(/slide-(\d+)/);
+      if (m) show(Number(m[1]) - 1);
+    });
+    fitStage();
+    const m = location.hash.match(/slide-(\d+)/);
+    show(m ? Number(m[1]) - 1 : 0);
+  </script>
+</body>
+</html>
