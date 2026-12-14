@@ -19,41 +19,45 @@ export const Background = styled.div`
 `;
 
 export const Container = styled.div`
-  width: calc(100% - 300px); /* 양쪽 padding 50px 제외한 전체 */
+  width: calc(100% - 300px);
   height: calc(100% - 80px);
-
   padding-bottom: 60px;
-
-  background-color: ${colors.grayscale.$10};
-  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
-  overflow-y: auto; /* 컨텐츠가 많을 경우 내부 스크롤 */
+  background-color: ${colors.theme.surface};
+  border: 1px solid ${colors.theme.line};
+  box-shadow: 0 18px 50px rgba(16, 18, 21, 0.16);
+  overflow-y: auto;
+  border-radius: 18px;
 `;
 
 export const Header = styled.div`
-  height: 200px;
+  height: 180px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
-  background-color: ${colors.grayscale.$02};
-  border-bottom: 1px solid ${colors.grayscale.$04};
+  background:
+    radial-gradient(700px 260px at 80% 0%, ${colors.theme.glowSky}, transparent 70%),
+    ${colors.theme.surfaceSoft};
+  border-bottom: 1px solid ${colors.theme.line};
   padding: 20px;
 `;
 
 export const Title = styled.div`
-  font-size: 40px;
-  color: ${colors.secondary.white};
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: ${colors.theme.ink};
 `;
 
 export const CloseButton = styled.button`
   background: none;
   border: none;
   font-size: 24px;
-  color: ${colors.secondary.white};
+  color: ${colors.theme.ink};
   cursor: pointer;
-  position: absolute; // 부모 요소 내에서 절대 위치
-  top: 20px; // 상단에서 10px 만큼 떨어지게 설정 (필요에 따라 조정)
-  right: 30px; // 우측에서 10px 만큼 떨어지게 설정 (필요에 따라 조정)
+  position: absolute;
+  top: 20px;
+  right: 30px;
 `;
 
 export const ContentArea = styled.div`

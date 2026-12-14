@@ -10,7 +10,6 @@ interface LabelProps {
 }
 
 export default function Home() {
-  // 스크롤 최상단으로 이동하는 함수
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -22,7 +21,12 @@ export default function Home() {
       <Section3 />
       <Section4 />
       <ContactContainer>
-        <ScrollButton onClick={scrollToTop} $dataLabel="맨 위로">
+        <ScrollButton
+          onClick={scrollToTop}
+          $dataLabel="맨 위로"
+          aria-label="맨 위로"
+          type="button"
+        >
           ︿
         </ScrollButton>
       </ContactContainer>
@@ -31,7 +35,8 @@ export default function Home() {
 }
 
 const Container = styled.div`
-  height: 200vh;
+  min-height: 200vh;
+  background: ${colors.theme.surface};
 `;
 
 const ContactContainer = styled.div`
@@ -47,27 +52,24 @@ const ContactContainer = styled.div`
 `;
 
 const ScrollButton = styled.button<LabelProps>`
-  width: 50px;
-  height: 50px;
-  border-radius: 50px;
-  font-size: 30px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 26px;
   font-weight: 800;
-  padding-bottom: 15px;
-  background-color: ${colors.grayscale.$10};
-  color: ${colors.secondary.black};
+  padding-bottom: 12px;
+  background-color: ${colors.theme.accent};
+  color: ${colors.secondary.white};
   border: none;
   cursor: pointer;
   overflow: hidden;
   position: relative;
-  transition: transform 0.5s ease-in-out;
-  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 10px 28px rgba(62, 134, 217, 0.35);
   z-index: 100;
 
-  &:hover::before {
-    opacity: 1;
-  }
-
   &:hover {
-    transform: scale(1.15);
+    transform: scale(1.1);
+    box-shadow: 0 14px 36px rgba(62, 134, 217, 0.45);
   }
 `;

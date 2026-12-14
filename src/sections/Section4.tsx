@@ -1,27 +1,26 @@
 import { useState } from "react";
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import { colors } from "../constants/index";
 
 const Section4 = () => {
   const [emailText, setEmailText] = useState("Email");
-  // 연락처와 이메일 복사 기능
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
     alert(`${text}가 복사 되었습니다.`);
   };
 
-  // 호버 시작 시 텍스트 변경
   const handleMouseEnter = () => {
     setEmailText("tkdfuf7600@gmail.com");
   };
 
-  // 호버 끝날 시 원래 텍스트로 변경
   const handleMouseLeave = () => {
     setEmailText("Email");
   };
 
   return (
     <Container>
+      <GlowA aria-hidden />
+      <GlowB aria-hidden />
       <EmailBox
         onClick={() => copyToClipboard("tkdfuf7600@gmail.com")}
         onMouseEnter={handleMouseEnter}
@@ -50,22 +49,58 @@ const Section4 = () => {
 
 export default Section4;
 
+const drift = keyframes`
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-2%, 2%, 0); }
+`;
+
 const Container = styled.div`
-  background-image: url("/images/pngs/배경.png");
-  background-size: cover;
-  background-position: center;
+  background: ${colors.theme.surface};
   width: 100%;
   height: 100vh;
-  padding: 40px 40px 0px 40px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  position: sticky;
-  top: 0px;
+  position: relative;
+  z-index: 40;
+  overflow: hidden;
+  border-top: 1px solid ${colors.theme.line};
+`;
+
+const GlowA = styled.div`
+  position: absolute;
+  inset: auto -10% -20% auto;
+  width: min(80vw, 900px);
+  height: min(80vw, 700px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    ${colors.theme.glowSky} 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: ${drift} 16s ease-in-out infinite;
+`;
+
+const GlowB = styled.div`
+  position: absolute;
+  inset: 10% auto auto -8%;
+  width: min(55vw, 620px);
+  height: min(55vw, 520px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    ${colors.theme.glowGold} 0%,
+    transparent 72%
+  );
+  pointer-events: none;
 `;
 
 const TopContainer = styled.div`
   flex-grow: 1;
+  position: relative;
+  z-index: 1;
 `;
 
 const TextContainer = styled.div`
@@ -75,32 +110,42 @@ const TextContainer = styled.div`
   justify-content: center;
   align-items: center;
   padding-top: 70px;
+  min-height: 70vh;
 `;
 
 const BackgroundText = styled.div`
   position: absolute;
-  font-size: 9rem;
-  color: ${colors.grayscale.$02};
+  font-size: clamp(4rem, 12vw, 9rem);
+  color: ${colors.grayscale.$09};
   font-weight: 900;
   z-index: 1;
+  letter-spacing: -0.04em;
 `;
 
 const MainTitleText = styled.div`
   position: relative;
-  font-size: 4rem;
-  color: ${colors.secondary.black};
-  padding-top: 180px;
-  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  color: ${colors.theme.ink};
+  padding-top: 120px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   z-index: 2;
+  margin-bottom: 18px;
 `;
 
 const MainBodyText = styled.div`
-  font-size: 20px;
-  color: ${colors.secondary.black};
+  font-size: 18px;
+  color: ${colors.grayscale.$03};
+  line-height: 1.7;
+  z-index: 2;
+  position: relative;
+  text-align: center;
+  max-width: 720px;
 `;
 
-const Bold900 = styled.a`
+const Bold900 = styled.span`
   font-weight: 900;
+  color: ${colors.theme.ink};
 `;
 
 const EmailBox = styled.div`
@@ -108,30 +153,18 @@ const EmailBox = styled.div`
   top: 60px;
   left: 60px;
   padding: 10px 20px;
-  font-size: 18px;
-  color: ${colors.grayscale.$04};
-  border-left: 8px solid black;
+  font-size: 16px;
+  font-weight: 600;
+  color: ${colors.theme.ink};
+  border-left: 6px solid ${colors.theme.accent};
   cursor: pointer;
-  transition: all 1s ease;
-  z-index: 2;
+  transition: color 0.35s ease, background-color 0.35s ease;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
 
   &:hover {
-    color: ${colors.grayscale.$04};
-  }
-
-  &:hover::before {
-    width: 100%;
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 100%;
-    background-color: ${colors.secondary.black};
-    z-index: -1;
-    transition: width 0.3s ease;
+    color: ${colors.secondary.white};
+    background: ${colors.theme.accent};
   }
 `;

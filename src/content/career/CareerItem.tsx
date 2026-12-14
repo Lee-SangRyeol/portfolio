@@ -1,7 +1,7 @@
-import styled from 'styled-components';
-import { colors } from '../../constants/index';
-import { CareerItem as CareerItemType } from './CareerData';
-import { useState } from 'react';
+import styled from "styled-components";
+import { colors } from "../../constants/index";
+import { CareerItem as CareerItemType } from "./CareerData";
+import { useState } from "react";
 
 interface CareerItemProps {
   career: CareerItemType;
@@ -9,7 +9,7 @@ interface CareerItemProps {
 
 const CareerItem = ({ career }: CareerItemProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const handleClick = (name: string) => {
+  const handleClick = () => {
     setIsOpen(!isOpen);
   };
 
@@ -53,8 +53,10 @@ const CareerItem = ({ career }: CareerItemProps) => {
         </BottomContent>
       </ContentArea>
 
-      <DetailButton onClick={() => handleClick(career.companyName)}>
-        <DetailButtonText>{isOpen ? '간단히보기' : '자세히보기'}</DetailButtonText>
+      <DetailButton onClick={handleClick}>
+        <DetailButtonText>
+          {isOpen ? "간단히보기" : "자세히보기"}
+        </DetailButtonText>
       </DetailButton>
     </AllContainer>
   );
@@ -67,19 +69,23 @@ interface IconProps {
 }
 
 const AllContainer = styled.div`
-  width: 500px;
+  width: min(520px, 100%);
   height: auto;
   min-height: 250px;
-  background-color: ${colors.grayscale.$02};
-  padding: 20px;
-  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid ${colors.theme.line};
+  padding: 24px;
+  border-radius: 18px;
   display: grid;
   grid-template-rows: 1fr auto;
   align-items: center;
+  box-shadow: 0 10px 32px rgba(16, 18, 21, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 
-  transition: transform 0.3s ease-in-out;
   &:hover {
-    transform: scale(1.02);
+    transform: translateY(-4px);
+    border-color: rgba(62, 134, 217, 0.45);
+    box-shadow: 0 16px 40px rgba(62, 134, 217, 0.12);
   }
 `;
 
@@ -96,46 +102,49 @@ const TopContent = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding-bottom: 20px;
+  padding-bottom: 16px;
 `;
 
 const DateText = styled.div`
-  font-size: 14px;
-  color: ${colors.grayscale.$07};
+  font-size: 13px;
+  font-weight: 600;
+  color: ${colors.theme.accent};
+  margin-bottom: 10px;
 `;
 
 const CompanyContainer = styled.div`
   display: flex;
   flex-direction: row;
+  align-items: center;
 `;
 
 const Icon = styled.div<IconProps>`
   width: 50px;
   height: 50px;
-  background-image: url(${props => props.$imageUrl});
-  background-size: 50px 50px;
+  background-image: url(${(props) => props.$imageUrl});
+  background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
-  margin-right: 10px;
-  margin-left: -60px;
+  margin-right: 12px;
 `;
 
 const CompanyBox = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  gap: 7px;
+  align-items: flex-start;
+  gap: 6px;
 `;
 
 const CompanyName = styled.div`
-  font-size: 24px;
-  color: ${colors.secondary.white};
+  font-size: 22px;
+  font-weight: 800;
+  color: ${colors.theme.ink};
 `;
 
 const Position = styled.div`
   font-size: 14px;
-  color: ${colors.secondary.white};
+  color: ${colors.grayscale.$04};
 `;
 
 const DetailButton = styled.div`
@@ -143,42 +152,47 @@ const DetailButton = styled.div`
   width: 100%;
   display: flex;
   justify-content: center;
+  padding-top: 8px;
 `;
 
 const DetailButtonText = styled.div`
-  font-size: 14px;
-  color: ${colors.grayscale.$07};
+  font-size: 13px;
+  font-weight: 700;
+  color: ${colors.theme.accent};
   cursor: pointer;
 `;
 
 const BottomContent = styled.div<{ $isOpen: boolean }>`
   display: flex;
   flex-direction: column;
-  max-height: ${props => (props.$isOpen ? '1000px' : '0')};
+  max-height: ${(props) => (props.$isOpen ? "1000px" : "0")};
   overflow: hidden;
-  transition: max-height 0.3s ease-in-out;
-  opacity: ${props => (props.$isOpen ? '1' : '0')};
+  transition: max-height 0.3s ease-in-out, opacity 0.3s ease;
+  opacity: ${(props) => (props.$isOpen ? "1" : "0")};
+  width: 100%;
 `;
 
 const WorkList = styled.ul`
   font-size: 14px;
-  color: ${colors.grayscale.$09};
-  padding-left: 20px;
-  margin: 0;
+  font-weight: 700;
+  color: ${colors.theme.ink};
+  padding-left: 4px;
+  margin: 0 0 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 10px;
+  gap: 6px;
 `;
 
 const GrayText = styled.li`
   font-size: 14px;
-  color: ${colors.grayscale.$07};
+  font-weight: 400;
+  color: ${colors.grayscale.$03};
   list-style-type: disc;
-  line-height: 20px;
+  line-height: 1.55;
+  margin-left: 18px;
 `;
 
 const TextUl = styled.ul`
-  padding-left: 20px;
+  padding-left: 18px;
   list-style-type: circle;
 `;

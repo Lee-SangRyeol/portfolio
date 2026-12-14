@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { colors, fonts } from "../../constants/index";
+import { colors } from "../../constants/index";
 
 interface IconProps {
   $imageUrl: string;
@@ -13,15 +13,17 @@ export const AllContainer = styled.div`
 export const GreyContainer = styled.div`
   width: 400px;
   height: 250px;
-  background-color: ${colors.grayscale.$02};
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid ${colors.theme.line};
   padding: 20px 0 20px 20px;
-  border-radius: 5px;
+  border-radius: 16px 0 0 16px;
 `;
 
 export const DateText = styled.div`
-  font-size: 14px;
-  color: ${colors.grayscale.$07};
-  margin-bottom: 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: ${colors.theme.accent};
+  margin-bottom: 12px;
 `;
 
 export const TitleBox = styled.div`
@@ -32,27 +34,28 @@ export const TitleBox = styled.div`
 `;
 
 export const Title = styled.div`
-  font-size: 24px;
-  color: ${colors.secondary.white};
+  font-size: 22px;
+  font-weight: 800;
+  color: ${colors.theme.ink};
 `;
 
 export const Detail = styled.div`
   font-size: 14px;
-  color: ${colors.secondary.white};
+  color: ${colors.grayscale.$03};
   margin-bottom: 10px;
 `;
 
 export const Line = styled.div`
   width: 100%;
-  height: 2px;
-  background-color: ${colors.secondary.black};
+  height: 1px;
+  background-color: ${colors.theme.line};
 `;
 
 export const BodyList = styled.ul`
   font-size: 14px;
-  color: ${colors.grayscale.$09};
+  color: ${colors.grayscale.$03};
   padding-left: 20px;
-  margin: 0;
+  margin: 10px 0 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -60,9 +63,9 @@ export const BodyList = styled.ul`
 
 export const GrayText = styled.li`
   font-size: 14px;
-  color: ${colors.grayscale.$07};
+  color: ${colors.grayscale.$03};
   list-style-type: disc;
-  line-height: 30px;
+  line-height: 1.7;
 `;
 
 export const TextUl = styled.ul`
@@ -71,14 +74,18 @@ export const TextUl = styled.ul`
 `;
 
 export const IconBackGround = styled.div`
-  background-color: ${colors.secondary.black};
+  background: linear-gradient(
+    160deg,
+    ${colors.theme.accent} 0%,
+    #2f6fbf 100%
+  );
   width: 150px;
   height: 250px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 118px);
-  border-radius: 0px 5px 5px 0px;
+  border-radius: 0 16px 16px 0;
   padding-top: 20px;
 `;
 
@@ -90,4 +97,6 @@ export const Icon = styled.div<IconProps>`
   background-size: 80px 80px;
   background-position: center;
   background-repeat: no-repeat;
+  background-color: ${colors.secondary.white};
+  border-radius: 14px;
 `;
