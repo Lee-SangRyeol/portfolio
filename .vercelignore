@@ -1,0 +1,4 @@
+# Cursor agent skills / design references — not needed for Next.js deploy
+.agents
+.cursor
+**/portfolio-build/references/*.html
