@@ -1,5 +1,10 @@
 # Reference Templates — 디자인 레퍼런스
 
+
+> **배포 참고**: `clean-white-azure` / `soft-aurora-indigo` / `warm-ivory-cobalt` / `gradient-wash-violet` 번들 HTML은
+> 용량이 커서 이 레포에는 포함하지 않습니다. 원본은 [techeer-sv/Career-Skills](https://github.com/techeer-sv/Career-Skills/tree/main/skills/portfolio-build/references)에서 받으세요.
+> 편집용 템플릿은 `frosted-glass-teal.html`을 사용합니다.
+
 포트폴리오 **디자인** 레퍼런스 모음. 각 파일은 범용 슬라이드 10종을 실제처럼 채워 둔 완성형 슬라이드 덱이다. 특정 직무/프로젝트에 고정된 내용이 아니라 **디자인 무드(색·타이포·레이아웃)의 기준**으로 쓴다. 사용자의 실제 자료로 플레이스홀더를 채워 포트폴리오를 완성한다.
 
 > 특수 슬라이드·포폴 디테일(도메인 특화 성과, 별난 레이아웃)은 레퍼런스에 심지 않는다. 그런 건 `../SKILL.md`의 프롬프트나 사용자 요청으로 **별도 제작**한다. 레퍼런스는 톤의 기준일 뿐.
