@@ -1,0 +1,89 @@
+{
+  "skills": {
+    "hiring-prep-coding-test": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "ac75fa03471f21ce4a49024c39b008f9060a096ad83da2a53de98597560ec0b4",
+      "skillPath": "skills/hiring-prep-coding-test/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-prep-doc-feedback": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "0a0839d2acc56b6738fa02f4fde4feefff9e4fda81b798e81db80b2b0db30e52",
+      "skillPath": "skills/hiring-prep-doc-feedback/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-prep-interview": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "c5274e200125f13ac6a449c35d516b2f16c3399f989ddca2537f1ed15bd94b4b",
+      "skillPath": "skills/hiring-prep-interview/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-sim-coding-test": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "98d291f040d0ccff53d5ec8c7e6a36dc46dd9f397a0d123146e09fef831cfbba",
+      "skillPath": "skills/hiring-sim-coding-test/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-sim-interview": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "1842b4920bb152407ee5f65188284709b0288ff58750156000b34ab6e2dac12a",
+      "skillPath": "skills/hiring-sim-interview/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-sim-pipeline": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "5567ae22f56d8ecc5bb8eda4dd0fd53dcb5f0b2141bfb70b8b4b97b62a86c665",
+      "skillPath": "skills/hiring-sim-pipeline/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-sim-portfolio-redteam": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "5537e99ab7e4b20aeb29847a693aefe9bfb5825ab1417984e46723448ceaf811",
+      "skillPath": "skills/hiring-sim-portfolio-redteam/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-sim-portfolio-review": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "ced709559b6e5ebbdf3cc9571537e4cd2c7bff4529a899d183b68dd7851d188f",
+      "skillPath": "skills/hiring-sim-portfolio-review/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-sim-resume-redteam": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "0c96e3af40dc1cc7fbc7319c6b6116373d494b4ee9e98fb1fbb800c17453b7cf",
+      "skillPath": "skills/hiring-sim-resume-redteam/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "hiring-sim-resume-review": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "a43bc30c9997ad3945543c48efa2ce56724924983b8c8405f980ccafb2f9d356",
+      "skillPath": "skills/hiring-sim-resume-review/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "kevin-feedback": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "4374eca02561b7774ce90a078b58aa4f5790d4112ac62884ad34f4309a2aaa40",
+      "skillPath": "skills/kevin-feedback/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    },
+    "portfolio-build": {
+      "commit": "93ddea75f386033f57c0efb334ef4831d426cfc6",
+      "computedHash": "f36f1946f5aa1a132e024b2f9718c5274b6577862e531944f44252c5d0c0601e",
+      "skillPath": "skills/portfolio-build/SKILL.md",
+      "source": "techeer-sv/Career-Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

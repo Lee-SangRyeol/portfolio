@@ -72,11 +72,12 @@ const ChildContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: ${colors.grayscale.$02};
-  border-radius: 5px;
-  transition: transform 0.3s ease-in-out;
+  background: ${colors.theme.surface};
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(16, 18, 21, 0.06);
+  transition: transform 0.3s ease;
 
   &:hover {
-    transform: scale(1.05);
+    transform: translateY(-4px);
   }
 `;

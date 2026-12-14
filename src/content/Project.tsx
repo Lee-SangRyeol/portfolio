@@ -89,28 +89,30 @@ const AllContainer = styled.div`
 `;
 
 const FilterContainer = styled.div`
-  background-color: ${colors.grayscale.$02};
-  padding: 15px 20px;
-  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid ${colors.theme.line};
+  padding: 10px 14px;
+  border-radius: 999px;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 30px;
+  box-shadow: 0 8px 24px rgba(16, 18, 21, 0.05);
 `;
 
 const FilterButton = styled.button<FilterButtonProps>`
-  padding: 10px 20px;
+  padding: 10px 18px;
   border: none;
-  border-radius: 50px;
-  background-color: ${({ $active }) => ($active ? colors.grayscale.$10 : colors.grayscale.$02)};
-  color: ${({ $active }) => ($active ? colors.secondary.black : colors.secondary.white)};
+  border-radius: 999px;
+  background-color: ${({ $active }) => ($active ? colors.theme.accent : "transparent")};
+  color: ${({ $active }) => ($active ? colors.secondary.white : colors.grayscale.$03)};
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: background-color 0.25s ease, color 0.25s ease;
   font-size: 14px;
   font-weight: 700;
 
   &:hover {
-    background-color: ${colors.grayscale.$11};
-    color: ${colors.secondary.black};
+    background-color: ${({ $active }) => ($active ? colors.theme.accent : colors.theme.surfaceSoft)};
+    color: ${({ $active }) => ($active ? colors.secondary.white : colors.theme.ink)};
   }
 `;
 
@@ -120,7 +122,7 @@ const ContainerWrapper = styled.div`
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
-  padding-left: 40px;
+  padding-left: 24px;
 `;
 
 const ChildContainer = styled.div`
@@ -130,11 +132,14 @@ const ChildContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: ${colors.grayscale.$02};
-  border-radius: 5px;
-  transition: transform 0.3s ease-in-out;
+  background: ${colors.theme.surface};
+  border: 1px solid ${colors.theme.line};
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(16, 18, 21, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    transform: scale(1.05);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(62, 134, 217, 0.14);
   }
 `;
