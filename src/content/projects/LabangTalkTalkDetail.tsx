@@ -34,27 +34,29 @@ const LabangTalkTalkDetail: React.FC<Props> = ({ onClose }) => {
         </Header>
         <ContentArea>
           <TopContent>
-            라이브커머스(라방) 셀러와 방송 일정을 팔로하고, 라이브 시작·예고
-            알림과 커뮤니티·톡톡뉴스를 제공하는 서비스입니다.
+            클릭메이트·그립·모루라이브·유튜브·틱톡 등 멀티 라이브커머스
+            일정을 모아 주고, 구독·푸시·공식투표·하트 랭킹·커뮤니티를 제공하는
+            앱입니다. (운영: 주식회사 케이바이오메디)
             <br />
             회사 프로젝트로 앱·API·어드민 레포에 참여했습니다.
           </TopContent>
           <ContentBody>
             <ContentBox>
               <ContentBoxTitle>📍 구성</ContentBoxTitle>
-              <Text>App — Expo (셀러 구독, 스케줄, 푸시, 커뮤니티, 시청)</Text>
+              <Text>App — 홈/일정/톡톡/랭킹/셀러, 카카오·Apple, 푸시</Text>
               <Text>
-                API — Fastify + Prisma + collectors (플랫폼별 방송 수집)
+                API — Fastify + Prisma + collectors + cron/푸시 워커
               </Text>
               <Text>
-                Admin — Next.js (셀러·스케줄·크롤·봇·신고·배너 운영)
+                Admin — 셀러·수집·봇·UGC·구매인증·톡톡뉴스·감사 로그
               </Text>
             </ContentBox>
             <ContentBox>
               <ContentBoxTitle>🛠 Tech Stack</ContentBoxTitle>
               <GrayText>
-                Expo · Fastify · Prisma · Zod · Expo Push · Next.js · 플랫폼
-                collectors (Grip, TikTok, YouTube, Morulive 등)
+                Expo Router · Fastify 5 · Prisma/PostgreSQL · RabbitMQ · Expo
+                Push · Next.js · collectors (Clickmate, Grip, Morulive, TikTok,
+                YouTube)
               </GrayText>
             </ContentBox>
           </ContentBody>

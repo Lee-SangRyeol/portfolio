@@ -31,9 +31,9 @@ const Muonga = () => {
         </TextContainer>
         <Body>
           <GrayText>
-            무온가 파트너스 어필리에이트 콘솔.
+            Wishprice 어필리에이트·파트너 콘솔.
             <br />
-            Next.js · NestJS로 링크·성과·정산·Cafe24 연동.
+            링크·추적·정산·Cafe24 연동 (Next · Nest).
           </GrayText>
         </Body>
         <ButtonContainer>

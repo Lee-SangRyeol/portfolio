@@ -31,9 +31,9 @@ const LabangTalkTalk = () => {
         </TextContainer>
         <Body>
           <GrayText>
-            라이브커머스 셀러·방송 알림과 커뮤니티.
+            멀티 플랫폼 라방 일정·셀러 알림 앱.
             <br />
-            Expo 앱 · Fastify API · Next 어드민.
+            Expo · Fastify/Collectors · Next 어드민.
           </GrayText>
         </Body>
         <ButtonContainer>

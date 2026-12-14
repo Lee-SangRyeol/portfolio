@@ -34,22 +34,25 @@ const MuongaDetail: React.FC<Props> = ({ onClose }) => {
         </Header>
         <ContentArea>
           <TopContent>
-            무온가 파트너스 어필리에이트 콘솔입니다. 파트너 승인, 제휴 링크,
-            주문 어트리뷰션, 커미션·정산, 문의를 한곳에서 운영합니다.
+            Cafe24 기반 Wishprice 쇼핑몰용 어필리에이트·파트너 콘솔입니다.
+            링크 발급, last-click 유입 추적, 수수료 원장·월별 정산을 한곳에서
+            운영합니다.
             <br />
-            회사 프로젝트이며 FE/BE 레포에 참여했습니다.
+            회사 프로젝트로 FE/BE 레포에 참여했습니다.
           </TopContent>
           <ContentBody>
             <ContentBox>
               <ContentBoxTitle>📍 주요 기능</ContentBoxTitle>
-              <Text>파트너 콘솔 — 대시보드, 링크, 상품/주문, 리포트, 정산</Text>
-              <Text>관리자 — 파트너·몰·주문·독점 캠페인·정산·문의</Text>
-              <Text>Cafe24 연동 · 웹훅 · 어트리뷰션 · 정산 리저</Text>
+              <Text>파트너 — 대시보드, 추적 링크·QR, 리포트, 정산, 문의</Text>
+              <Text>AFFILIATE / EXCLUSIVE 파트너 · 승인 게이트</Text>
+              <Text>관리자 — 승인·몰 배정·캠페인·지급·Cafe24 동기화</Text>
+              <Text>Last-click 어트리뷰션 · CommissionLedger · 정산 스케줄</Text>
             </ContentBox>
             <ContentBox>
               <ContentBoxTitle>🛠 Tech Stack</ContentBoxTitle>
               <GrayText>
-                Next.js · Tailwind · NestJS · Prisma · JWT · Cafe24 API
+                Next.js · Tailwind · NestJS · Prisma/PostgreSQL · JWT · Cafe24
+                OAuth/웹훅
               </GrayText>
             </ContentBox>
           </ContentBody>

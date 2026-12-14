@@ -1,41 +1,43 @@
 # 라방톡톡 (LabangTalkTalk) — 회사 프로젝트
 
-- **한 줄**: 라이브커머스(라방) 셀러·방송 일정 알림과 커뮤니티를 묶은 모바일 서비스 + 운영 어드민.
-- **유형**: Company (원본 org `kviruslab-dev`, 분석은 Cursor가 접근 가능한 `Lee-SangRyeol/labangtalktalk-*` 미러)
-- **레포**
-  - FE(앱): `labangtalktalk-frontend` — Expo / React Native (`@labangmoa/mobile`)
-  - BE: `labangtalktalk-backend` — Fastify API + Prisma DB + collectors 모노레포
-  - Admin: `labangtalktalk-admin` — Next.js (`@labangmoa/admin`)
-- **역할**: FE/BE/Admin 코드베이스에 기여 (기여 범위·인원 수치는 레포만으로 미확정 → “웹·앱·어드민·API 전반 참여” 수준으로만 기술)
-- **최근 커밋 예**: 2026-12-11 (frontend)
+- **한 줄**: 멀티 라이브커머스(클릭메이트·그립·모루라이브·유튜브·틱톡) 방송 일정·셀러를 모아 주고, 구독·알림·공식투표·하트 랭킹·커뮤니티를 제공하는 앱.
+- **유형**: Company
+- **운영 주체(약관)**: 주식회사 케이바이오메디
+- **앱**: 표시명 `라방 톡톡` · 패키지 `co.kr.labangtalktalk.app` · 내부 `@labangmoa/*`
+- **레포**: `labangtalktalk-frontend` · `labangtalktalk-backend` · `labangtalktalk-admin`  
+  (원본 org `kviruslab-dev`, 분석은 접근 가능한 `Lee-SangRyeol/*` 미러)
+- **역할**: 앱·API/컬렉터·어드민 전 구간 참여 (기여 %·팀 규모 미기재)
 
-## Problem → Solution (근거만)
+## Problem → Solution
 
-| | 내용 | 근거 |
-|---|---|---|
-| Problem | 여러 플랫폼 라이브 일정을 팔로하고 놓치지 않게 알림 받기 | 앱 알림 카피(라이브 시작·예고), collectors(플랫폼별) |
-| Solution | 셀러 구독·스케줄·푸시·커뮤니티·톡톡뉴스 + 어드민(셀러/봇/크롤/신고) + Fastify API·워커·큐 | routes, admin pages, collectors |
+| | 내용 |
+|---|---|
+| Problem | 여러 플랫폼 비공개·분산 라이브 일정을 놓치지 않고 팔로하고 싶다 |
+| Solution | 플랫폼 collectors 크롤 + Expo 앱(구독·푸시·커뮤니티·투표) + Fastify API·워커 + Next 어드민 |
 
 ## Tech stack
 
-- App: Expo, Expo Router, Kakao SDK, Expo Notifications, Clarity
-- API: Fastify, Zod, Expo Server SDK, jobs/workers/queues
-- DB: Prisma (`packages/db`)
-- Collectors: grip, clickmate, morulive, tiktok, youtube 등 플랫폼 수집 패키지
-- Admin: Next.js (App Router)
+- App: Expo ~58, Expo Router, RN 0.88, Kakao/Apple 로그인, Expo Notifications, Clarity
+- API: Fastify 5, Zod, Prisma 6, PostgreSQL, node-cron, amqplib, expo-server-sdk
+- Collectors: clickmate, grip, morulive, youtube, tiktok
+- Admin: Next.js 15
 
-## 주요 모듈 (코드 디렉터리 기준)
+## 주요 기능
 
-**앱**: 홈(라이브+배너), 셀러, 커뮤니티, 톡톡뉴스, watch, fan-rank(톡톡랭킹), 알림/설정, 판매자 오픈 신청, 모더레이션  
-**API routes**: auth, sellers, schedules, community, notifications, push-inbox, fan-rank, moderation, banners, bots(admin), crawl, talktalk-news, inquiries …  
-**Admin**: users, sellers, schedules/crawl, posts, reports, bots(댓글·하트·포스트), banners, audit, purchase-verify, active-users …
+- 홈·일정·톡톡·랭킹·셀러 탭, 라이브/예고 푸시, 공식투표·하트·팬 랭킹, 커뮤니티(팬톡·구매인증), 톡톡뉴스
+- Admin: 셀러·방송·수집·봇·UGC 신고·배너·구매인증·감사 로그
+- Push worker(RabbitMQ) + retention worker
 
-## 포폴 카드 초안
+## 포폴 카드 카피
 
 > 라이브커머스 셀러·방송 알림과 커뮤니티를 제공하는 라방톡톡.  
 > Expo 앱, Fastify 모노레포 API·컬렉터, Next 어드민으로 구성.
 
 ## 넣지 말 것
 
-- 사용자 수·알림 도달률 등 미확인 수치
-- kviruslab 재직 기간(미확인)
+- MAU·다운로드·매출 등 미공개 수치
+- 재직 기간(미확인) — Career 반영 시 사용자 확인 필요
+
+## 연관
+
+KBIOMEDI Admin은 동일 회사(케이바이오메디) 계열일 가능성. org 권한 확보 후 `kbiomedi-pending.md` 이어서 분석.
