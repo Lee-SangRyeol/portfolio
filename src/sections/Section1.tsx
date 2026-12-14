@@ -51,7 +51,7 @@ const Section1 = () => {
       <BottomContainer>
         <Picture />
       </BottomContainer>
-      <UpdateText>last update : 25.09.08</UpdateText>
+      <UpdateText>last update : 26.12.14</UpdateText>
     </Container>
   );
 };

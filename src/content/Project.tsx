@@ -7,6 +7,9 @@ import Metagallery from './projects/Metagallery';
 import Portfolio from './projects/Portfolio';
 import TailorMadeTrip from './projects/TailorMadeTrip';
 import GuideMe from './projects/Guide-Me';
+import LabangTalkTalk from './projects/LabangTalkTalk';
+import Muonga from './projects/Muonga';
+import Mbmo from './projects/Mbmo';
 
 interface ProjectProps {
   onHeightChange?: (height: number) => void;
@@ -38,9 +41,12 @@ const Project = ({ onHeightChange }: ProjectProps) => {
 
   const renderContent = () => {
     const components = [
+      { component: <LabangTalkTalk />, type: 'Company' },
+      { component: <Muonga />, type: 'Company' },
       { component: <Afun />, type: 'Company' },
       { component: <Metagallery />, type: 'Company' },
       { component: <GuideMe />, type: 'Company' },
+      { component: <Mbmo />, type: 'Side' },
       { component: <Portfolio />, type: 'Side' },
       { component: <DontStop />, type: 'Side' },
       { component: <TailorMadeTrip />, type: 'Side' },
@@ -84,7 +90,9 @@ const AllContainer = styled.div`
   justify-content: flex-start;
   align-items: center;
   flex-direction: column;
-  height: 1000px;
+  min-height: 1000px;
+  height: auto;
+  padding-bottom: 48px;
   position: relative;
 `;
 
